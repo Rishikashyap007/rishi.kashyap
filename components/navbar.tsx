@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { Menu, X } from "lucide-react"
-import ThemeToggle from "./theme-toggle"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import ThemeToggle from "./theme-toggle";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   //  const [views, setViews] = useState(null)
 
   // useEffect(() => {
@@ -27,17 +27,17 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: "smooth" })
-    setIsOpen(false)
-  }
+    const element = document.getElementById(id);
+    element?.scrollIntoView({ behavior: "smooth" });
+    setIsOpen(false);
+  };
 
   const navLinks = [
     { label: "Profile", id: "profile" },
@@ -45,12 +45,14 @@ export default function Navbar() {
     { label: "Projects", id: "projects" },
     { label: "Skills", id: "skills" },
     { label: "Contact", id: "contact" },
-  ]
+  ];
 
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-md border-b border-border" : "bg-transparent"
+        scrolled
+          ? "bg-background/80 backdrop-blur-md border-b border-border"
+          : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,7 +88,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Navigation */}
-        {isOpen && (
+        {/* {isOpen && (
           <div className="md:hidden pb-4 space-y-2 animate-in fade-in slide-in-from-top-2">
             {navLinks.map((link) => (
               <button
@@ -98,8 +100,28 @@ export default function Navbar() {
               </button>
             ))}
           </div>
+        )} */}
+
+        {isOpen && (
+          <div
+            className="absolute top-16 left-0 w-full bg-background/90 backdrop-blur-md border-t border-border 
+               shadow-lg py-4 animate-in fade-in slide-in-from-top-2 z-40"
+          >
+            <div className="flex flex-col space-y-2 px-6">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className="block text-left w-full text-sm font-medium 
+                     text-foreground/80 hover:text-primary hover:bg-muted rounded-lg px-4 py-2 transition-colors"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </nav>
-  )
+  );
 }
